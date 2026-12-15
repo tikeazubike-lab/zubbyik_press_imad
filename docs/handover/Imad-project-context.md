@@ -5,7 +5,10 @@ project. Read this before making any new decision — it's the condensed
 state of everything decided in HO-022 through HO-049 so you don't have to
 re-derive it from 25+ handovers.
 
-**Last updated**: 2026-09-24 (HO-052/053 session: jobs-showcase overhauled to
+**Last updated**: 2026-12-15 (partial refresh, HO-081: versions, item 7 and the
+HO-058 exposure re-checked with raw output. HO-054 through HO-080 are NEWER than
+the rest of this document. Read them where they disagree with it.)
+**Previously updated**: 2026-09-24 (HO-052/053 session: jobs-showcase overhauled to
 the 3D looping card design (v1.3.17, still iterating on staging) + mobile
 dotted progression re-enabled (v1.3.21), experience duplicates removed +
 `create_posts` slug-match fix (v1.3.20), section rhythm/spacing fixes,
@@ -45,9 +48,11 @@ Reverse proxy:     Traefik, two certresolvers now exist:
                      - `letsencrypt-http` (HTTP-01, added specifically for
                        api.imadconsulting.co.uk because the Cloudflare
                        token can't see that zone — see Locked Decisions)
-Theme repo:        malachy-portfolio (WordPress theme). Staging runs
-                   v1.3.21 (HO-053, bind-mounted = live). Production runs
-                   v1.3.14. Check MALACHY_THEME_VERSION + curl both sites
+Theme repo:        malachy-portfolio (WordPress theme). Staging AND
+                   production both serve v1.3.22 (curl main.css?ver=,
+                   2026-12-15). Production checkout is
+                   themes/zubbyik_press_imad/ with the theme nested in it
+                   (HO-058). Check MALACHY_THEME_VERSION + curl both sites
                    before assuming what's live
 ```
 
@@ -102,8 +107,15 @@ handler, template, or JS file shared by more than one form/feature, check
    2026-09-23 (`41dd54e`, new 48-char hex; DB container recreated). Old
    weak values remain in git history (agreed non-blocking). **Open
    decision**: the *new* values are committed in tracked
-   `docker-compose.yml` — should move to `.env` (untracked) at next
-   compose change. No date set.
+   `docker-compose.yml`. They should move to `.env` (untracked) at the
+   next compose change. No date set. Re-checked 2026-12-15 (HO-081 §B2): only
+   the three DB passwords are literal. All IMAD_*/Telegram/OpenCode
+   secrets are `${VAR}` refs to `.env`. HO-058 found the compose file
+   publicly readable on production before the `.htaccess` fix (66575ff),
+   so DB-password rotation is part of this decision, not optional
+   hygiene. As of 2026-12-15 production returns 403 for
+   `docker-compose.yml`, `AGENTS.md` and `docs/handover/` under
+   `themes/zubbyik_press_imad/`.
 5. ~~Test data cleanup~~ — **DONE**: `leads` = 0 rows, `dead_letters` = 0
    rows, verified 2026-09-23 in `openagile_postgres` / `imad` DB
    (`imad_user`).
@@ -115,7 +127,11 @@ handler, template, or JS file shared by more than one form/feature, check
    Indexing". Known false claim corrected: HO-047's meta description
    "fix" could never work on production (see HO-047 errata); superseded by
    HO-049's hardcoded description.
-7. **v1.3.15 → v1.3.21 production deploy** — everything from HO-049 through
+7. ~~v1.3.15 → v1.3.21 production deploy~~ — **SUPERSEDED 2026-12-15:**
+   production serves v1.3.22 and local `main` == `origin/main`. The
+   production *reseed* (HO-057 tooling) was NOT re-verified here. Check
+   HO-057 and the production content before you assume it ran.
+   Original text: everything from HO-049 through
    HO-053 is staged and verified on staging only (title/meta/GSC v1.3.15;
    **jobs-showcase overhaul** v1.3.17 replacing the HO-050 flat carousel, still
    being iterated; padding/rhythm + experience dedupe + seam fix v1.3.18–20;

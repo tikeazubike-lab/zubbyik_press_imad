@@ -1,5 +1,7 @@
-# Add this service to your existing docker-compose.yml on the VPS.
-# Adjust `networks:` to whatever your Traefik network is actually named.
+# REFERENCE ONLY. The root ../docker-compose.yml is authoritative, and this
+# service is already defined there. Kept in step with it (HO-081): resolver
+# `letsencrypt-http` (locked; Traefik has no `letsencrypt` resolver), network
+# `openagile_openagile_network`, DB host `openagile_postgres`.
 
 services:
   imad-automation:
@@ -10,7 +12,7 @@ services:
                                     #    guarantee. Docker restarts it on crash
                                     #    or VPS reboot with zero extra config.
     environment:
-      IMAD_DATABASE_URL: "postgresql://imad_user:CHANGE_ME@postgres:5432/imad"
+      IMAD_DATABASE_URL: "postgresql://imad_user:CHANGE_ME@openagile_postgres:5432/imad"
       IMAD_TELEGRAM_BOT_TOKEN: "${IMAD_TELEGRAM_BOT_TOKEN}"
       IMAD_TELEGRAM_CHAT_ID: "${IMAD_TELEGRAM_CHAT_ID}"
       IMAD_ANTHROPIC_API_KEY: "${IMAD_ANTHROPIC_API_KEY}"
@@ -23,15 +25,16 @@ services:
       timeout: 5s
       retries: 3
     networks:
-      - your_existing_traefik_network   # <- rename to match your setup
+      - traefik-public
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.imad-automation.rule=Host(`api.imadconsulting.co.uk`)"
       - "traefik.http.routers.imad-automation.entrypoints=websecure"
       - "traefik.http.routers.imad-automation.tls=true"
-      - "traefik.http.routers.imad-automation.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.imad-automation.tls.certresolver=letsencrypt-http"
       - "traefik.http.services.imad-automation.loadbalancer.server.port=8090"
 
 networks:
-  your_existing_traefik_network:
+  traefik-public:
     external: true
+    name: openagile_openagile_network
