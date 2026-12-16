@@ -54,12 +54,11 @@ npm run visual:capture | visual:interactions | visual:routes | visual:report   #
 # PHP syntax check on changed theme files
 php -l malachy-portfolio/inc/data-seeder.php
 
-# WP-CLI on staging. `wp` is NOT on PATH in malachy-wp. The only copy is /tmp/wp-cli.phar,
-# copied in by hand (HO-064). It is lost if the container is recreated. PAGER=cat avoids a
-# missing-`less` error on `help`. The "WP_DEBUG already defined" warning is harmless.
-docker exec -e PAGER=cat malachy-wp php /tmp/wp-cli.phar --allow-root help malachy
+# WP-CLI is baked into the staging image (docker/wordpress/Dockerfile, HO-082). PAGER=cat is set
+# in the image. The "WP_DEBUG already defined" warning is harmless.
+docker exec malachy-wp wp --allow-root help malachy
 # Seed CPTs and pages (command registered in inc/data-seeder.php). This WRITES to the staging DB.
-docker exec malachy-wp php /tmp/wp-cli.phar --allow-root malachy seed
+docker exec malachy-wp wp --allow-root malachy seed
 
 # Theme zip (output: ../build/malachy-portfolio.zip)
 bash malachy-portfolio/bin/build.sh
@@ -90,5 +89,5 @@ Shared code that was checked against only one of its callers has broken producti
 - Treat a production deploy as its own step with its own verification. Passing on staging doesn't mean it is live in production.
 - Every finished unit of work gets a handover `docs/handover/HO-NNN-<slug>.md`. Use the existing frontmatter (`type/project/title/date/from/to/status/priority`) and include raw verification output.
 - Never retry a rate-limited operation (e.g. Let's Encrypt) before fixing the root cause.
-- Secrets belong in `.env` (untracked). Open item: DB credentials are still in the tracked `docker-compose.yml`. Don't add more.
+- Secrets belong in `.env` (untracked, mode 600). The tracked `docker-compose.yml` holds only `${VAR}` refs (DB passwords moved in HO-082). Open item: rotate the DB passwords, which are still in git history. The form secret in `contact.js` is public by design (a bot filter).
 - If something needs a decision only Malachy can make, stop and say so.

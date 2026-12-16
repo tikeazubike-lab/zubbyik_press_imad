@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form) return;
 
   var IMAD_API_URL = 'https://api.imadconsulting.co.uk/api/leads';
-  var IMAD_FORM_SECRET = '801f2cef116683f7c6da5a0442a266a7cfa5247e3d229b9c7af3d148d58e05b1';
+  var IMAD_FORM_SECRET = '5b7b911058334dd7f21c192aecf4273b4687dab5e84574d18fdd91ef26a397b4';
 
   // Service lookup for ?service=<slug> pre-fill from offer CTAs
   var serviceMap = {
