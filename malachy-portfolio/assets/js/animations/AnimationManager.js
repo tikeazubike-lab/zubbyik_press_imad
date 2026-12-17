@@ -1,7 +1,7 @@
 /**
  * AnimationManager — Reusable animation architecture
  *
- * - Register sections and automatically clean up on page unload.
+ * - Register sections (destroy() is manual; nothing tears down on beforeunload, HO-083).
  * - matchMedia support for mobile pinning exception.
  * - Reduced-motion support.
  * - Refresh ScrollTrigger on dynamic content changes.
@@ -26,8 +26,9 @@ class AnimationManager {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
-    // Cleanup on page unload
-    window.addEventListener('beforeunload', () => this.destroy());
+    // No teardown on beforeunload (HO-083 B1): a mailto:/tel: click fires it while the page
+    // stays, which killed every ScrollTrigger and left unrevealed content at opacity 0.
+    // The browser frees everything on a real unload.
   }
 
   /**

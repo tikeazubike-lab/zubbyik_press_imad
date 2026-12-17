@@ -39,12 +39,14 @@ The repo root also holds many untracked screenshots, zips, and scratch files fro
 
 ```bash
 # Unit tests (node:test, zero deps). Covers the Business Checkup scoring in assets/js/business-checkup.js
-node --test tests/unit/
+# Node 22 rejects a bare directory argument: pass the files (or run plain `node --test`).
+node --test tests/unit/*.test.js
 node --test tests/unit/business-checkup.test.js
 
 # Playwright. baseURL defaults to PRODUCTION (https://imadconsulting.co.uk). Override for staging/local:
 VISUAL_BASE_URL=https://imadconsult.zubbystudio.site \
   npx playwright test --config=tests/visual/config/visual.config.ts business-checkup.spec.ts --project=desktop
+#   front-page-nav.spec.ts = HO-083 nav/hash acceptance tests (AC1/AC2 desktop only: GSAP is not enqueued for mobile UAs).
 #   projects: desktop (1440), tablet (1024), mobile (390). Use -g "<name>" for a single test.
 #   For a local WP clone pinned to another canonical host, also set
 #   CHECKUP_REWRITE_FROM / CHECKUP_REWRITE_TO (see the header of business-checkup.spec.ts).
