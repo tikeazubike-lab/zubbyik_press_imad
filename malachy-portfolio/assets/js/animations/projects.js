@@ -1,7 +1,8 @@
 /**
  * HO-051 — 3D looping card showcase (#work).
  *
- * Desktop (>=1200px): automated 5s cycle — deck recedes (front → 2nd → 3rd →
+ * Desktop (>=1200px): automated 5s cycle (HO-085: only while on screen, after the
+ * visitor scrolls with the deck in view — never on a link arrival) — deck recedes (front → 2nd → 3rd →
  * dark), a new front card slips in; left copy stage plays spotlight title +
  * layered parallax description. Dot timeline jumps to a card and resumes 3s
  * later from that card forward with no skips.
@@ -48,6 +49,13 @@
 	var resumeTimer = null;
 	var lastInteraction = 0;
 	var busy = false;
+
+	// HO-085 autoplay gate: the deck only auto-advances while it is on screen AND the
+	// visitor has scrolled (or interacted) while it was on screen. Arriving by a nav link,
+	// the hero button or a #work landing is therefore static.
+	var inView = false;
+	var engaged = false;
+	var hovering = false;
 
 	var STEP_MS = 5000;
 	var RESUME_MS = 3000;
@@ -326,7 +334,7 @@
 
 	function startAutoplay() {
 		stopAutoplay();
-		if ( ! mqDesktop.matches || mqReduce.matches ) {
+		if ( ! mqDesktop.matches || mqReduce.matches || ! inView || ! engaged || hovering ) {
 			return;
 		}
 		autoplayTimer = window.setInterval( next, STEP_MS );
@@ -338,6 +346,8 @@
 		if ( ! mqDesktop.matches || mqReduce.matches ) {
 			return;
 		}
+		// An explicit dot/key/focus interaction counts as engagement (HO-085 R4).
+		engaged = inView;
 		resumeTimer = window.setTimeout( function start() {
 			startAutoplay();
 		}, RESUME_MS );
@@ -364,17 +374,68 @@
 	}
 
 	root.addEventListener( 'mouseenter', function () {
+		hovering = true;
 		if ( autoplayTimer ) {
 			stopAutoplay();
 			root.setAttribute( 'data-paused', 'hover' );
 		}
 	} );
 	root.addEventListener( 'mouseleave', function () {
-		if ( root.getAttribute( 'data-paused' ) === 'hover' ) {
-			root.removeAttribute( 'data-paused' );
-			startAutoplay();
-		}
+		hovering = false;
+		root.removeAttribute( 'data-paused' );
+		startAutoplay(); // gated: only resumes if on screen and engaged
 	} );
+
+	/* ---------------------------------------------------------------------
+	 * HO-085 — visibility + scroll-input gate (desktop autoplay only)
+	 * ------------------------------------------------------------------- */
+
+	var VIEW_RATIO = 0.35;
+	var SCROLL_KEYS = [ 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Spacebar', 'Home', 'End' ];
+
+	function onUserScrollInput( e ) {
+		if ( ! inView || engaged || ! mqDesktop.matches || mqReduce.matches ) {
+			return;
+		}
+		if ( e.type === 'keydown' ) {
+			var t = e.target;
+			var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+			if ( SCROLL_KEYS.indexOf( e.key ) === -1 || tag === 'input' || tag === 'textarea' || tag === 'select' || ( t && t.isContentEditable ) ) {
+				return;
+			}
+		}
+		engaged = true;
+		startAutoplay();
+	}
+
+	window.addEventListener( 'wheel', onUserScrollInput, { passive: true } );
+	window.addEventListener( 'touchmove', onUserScrollInput, { passive: true } );
+	window.addEventListener( 'keydown', onUserScrollInput );
+
+	function setInView( visible ) {
+		if ( visible === inView ) {
+			return;
+		}
+		inView = visible;
+		if ( ! visible ) {
+			// Leaving the screen disarms: a later link arrival is static again (R1, R3).
+			engaged = false;
+			stopAutoplay();
+		}
+	}
+
+	if ( typeof window.IntersectionObserver === 'function' ) {
+		new window.IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				var shownPx = entry.intersectionRect ? entry.intersectionRect.height : 0;
+				setInView( entry.isIntersecting && ( entry.intersectionRatio >= VIEW_RATIO || shownPx >= window.innerHeight * VIEW_RATIO ) );
+			} );
+		}, { threshold: [ 0, 0.1, 0.2, 0.35, 0.5, 0.75, 1 ] } ).observe( root );
+	} else {
+		// Very old browsers: keep the pre-HO-085 behaviour (autoplay from load).
+		inView = true;
+		engaged = true;
+	}
 	root.addEventListener( 'focusin', function () {
 		stopAutoplay();
 	} );
