@@ -5,7 +5,7 @@ title: HO-086 — Work showcase autoplay gate implemented to HO-085 (staging GRE
 date: 2026-12-19
 from: Claude Code (implementer)
 to: Malachy (commit/push/production go-ahead; HO-085 §6 OPEN) / Claude[Sonnet] Web (review)
-status: DONE ON STAGING — not committed, not pushed, not on production
+status: DONE — committed 8499858, pushed, live on production 1.3.25 (verified 2026-12-19)
 priority: MEDIUM
 ---
 
@@ -62,3 +62,18 @@ natural wheel scroll to Work: 01 / 06 -> 02 / 06 AUTOPLAY RUNNING (ok) | errors:
 2. Production: Malachy `git pull` on InMotion + Cloudflare purge; then run both specs with the default (production)
    baseURL and confirm `projects.js?ver=1.3.25`.
 3. HO-085 §6 OPEN: any-direction scroll arms autoplay (vs down only); scrollbar drag does not arm it.
+
+## 4. Production verification (2026-12-19, after Malachy's InMotion pull + Cloudflare purge)
+
+```
+$ curl -s https://imadconsulting.co.uk/ | grep -o 'projects\.js?ver=[0-9.]*\|main\.css?ver=[0-9.]*' | sort -u
+main.css?ver=1.3.25
+projects.js?ver=1.3.25
+
+$ npx playwright test --config=tests/visual/config/visual.config.ts \
+    work-showcase-autoplay.spec.ts front-page-nav.spec.ts --project=desktop --project=mobile
+  10 skipped
+  20 passed (4.0m)
+```
+
+Skips are by design: HO-085 AC1–AC6 are desktop-only; HO-083 AC1/AC2 are desktop-only (no GSAP on mobile UAs).
