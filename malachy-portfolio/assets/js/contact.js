@@ -107,10 +107,34 @@ document.addEventListener('DOMContentLoaded', function () {
     'migrate-website-email': 'Migrate Your Website and Business Email to a New Host',
     'wp-chatbot-assessment': 'Assess Your WordPress Site for AI Chatbot Integration',
     'wp-rebuild': 'Migrate and Rebuild a WordPress Site Onto a Modern Stack for AI Chatbot Integration',
+    'transcription': 'Turn Your Recordings Into Written Documents',
   };
+
+  // The offer pages' saved "Get started" links use the long page slug (HO-089 §4).
+  var serviceAliases = {
+    'fix-business-emails-going-to-spam': 'fix-spam',
+    'audit-and-report-on-your-business-email-security-and-deliverability': 'email-audit',
+    'lock-down-your-domain-and-dns-against-spoofing-hijacking-and-email-fraud': 'domain-security',
+    'provide-ongoing-email-and-dns-health-monitoring-for-your-business': 'email-monitoring',
+    'set-up-microsoft-365-business-email-with-your-custom-domain': 'm365-setup',
+    'migrate-business-email-to-microsoft-365-google-workspace': 'migrate-email',
+    'migrate-your-website-and-business-email-to-a-new-host': 'migrate-website-email',
+    'migrate-and-rebuild-a-wordpress-site-onto-a-modern-stack-for-ai-chatbot-integration': 'wp-rebuild',
+    'assess-your-wordpress-site-for-ai-chatbot-integration': 'wp-chatbot-assessment',
+  };
+
+  var MAX_PROBLEM_TEXT = 4000; // LeadIn.problem_text limit in imad-automation
+
+  // Leads and Telegram only carry problem_text, so the service goes in front of it. The slug
+  // is used, not the title: Telegram alerts are sent as HTML and some titles contain "&".
+  function tagProblemText(message, slug) {
+    if (!slug || !serviceMap[slug]) return message;
+    return ('[Service: ' + slug + ']\n' + message).slice(0, MAX_PROBLEM_TEXT);
+  }
 
   var urlParams = new URLSearchParams(window.location.search);
   var serviceSlug = urlParams.get('service');
+  serviceSlug = serviceAliases[serviceSlug] || serviceSlug;
   var serviceField = document.getElementById('malachy_service');
   var serviceContext = document.getElementById('contact-service-context');
 
@@ -137,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var payload = {
       name: form.malachy_name.value,
       contact: form.malachy_email.value,
-      problem_text: form.malachy_message.value,
+      problem_text: tagProblemText(form.malachy_message.value, serviceField ? serviceField.value : ''),
       website: form.website ? form.website.value : '',
       source_campaign: form.source_campaign ? form.source_campaign.value : null,
       idempotency_key: window.__imad_idem,

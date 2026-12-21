@@ -67,8 +67,9 @@ Source: `HO_transcription_wordpress_whatsapp_idea.md`. Where that document and t
   title, because `notify.py` sends Telegram HTML unescaped and titles contain `&`.
 - Cut the message so the total stays within the API's 4000-character limit. The WordPress email is unchanged.
 - No change to `LeadIn`, the schema, `/r` or the Discovery form.
-- Fix the offer pages' "Get started" links to use the short slugs. The seeder skips existing pages, so this needs an
-  idempotent update of the link only, never of edited page content.
+- Offer pages' "Get started" links: `contact.js` also accepts the nine long page slugs and maps each to its short slug.
+  AMENDED 2026-12-21 (was: rewrite the links in the database). No production database write, saved page content is
+  untouched, and links already shared start working. The seeder writes the short slug for newly created pages.
 
 ## 5. Business Checkup
 
@@ -99,7 +100,7 @@ Source: `HO_transcription_wordpress_whatsapp_idea.md`. Where that document and t
 | AC6 | Discovery form request is unchanged (shared-caller rule) |
 | AC7 | Checkup: `recordings` gives a CTA with `service=transcription`; scores identical with and without it; the small link shows on other results |
 | AC8 | `/transcription/` returns 200, no console errors, no sideways scroll at 390 px; UTMs reach the contact link |
-| AC9 | Every seeded offer page link uses a slug in `serviceMap` |
+| AC9 | Following "Get started" on each of the nine offer pages shows "Enquiry about" on the contact form |
 
 Form tests intercept requests, so no test leads are created.
 

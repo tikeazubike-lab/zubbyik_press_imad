@@ -37,7 +37,7 @@ Last updated: [CONFIRM: publication date]
 
 ## Who we are
 
-IMAD Consulting is run by Malachy Egbuna, a freelancer. [CONFIRM: ICO registration number, once registered.] For anything
+IMAD Consulting is run by Malachy Egbuna, a freelancer. [CONFIRM: country he works from.] For anything
 about your data, email malachy.egbuna@imadconsulting.co.uk.
 
 ## When you contact us
@@ -100,11 +100,13 @@ Office at ico.org.uk.
 
 ## 3. Malachy's answers (2026-12-21) and what is still OPEN
 
-1. **Business details.** ANSWERED: freelancer, no ICO registration, no postal address. The email provider's name is not
-   needed on the page ("our email provider" is enough), so that question is dropped.
-   OPEN: take the ICO fee self-assessment (https://ico.org.uk/fee-self-assessment). Secondary sources give £52 a year for
-   the smallest tier; the ICO's own page refused automated reading, so this is not confirmed at source. OPEN: UK rules
-   for online traders may also require a geographic address on the site. Check this; a service address may be enough.
+1. **Business details.** ANSWERED: nomad freelancer, not based in Manchester; no ICO registration, no postal address. The
+   email provider's name is not needed on the page. Malachy's view is that this removes the need for the ICO fee and an
+   address. NOT CONFIRMED: the ICO's fee FAQ says it considers non-payment by overseas controllers case by case, which
+   is not an exemption. What decides it is where he is established and whether he sells to people in the UK (the site
+   prices in pounds on a .co.uk domain), not the wording on the site. OPEN: which country he is established in, then the
+   ICO self-assessment (https://ico.org.uk/fee-self-assessment). UPDATE: Malachy is not registered in the UK in any form and
+   takes work through Fiverr, Freelancer.com and Upwork. Still OPEN: the country he lives and works from. No ICO number or address goes on the page meanwhile.
 2. **AI on client text.** Malachy named the project's agents: Claude (architect), DeepSeek V4.1 Flash (reviewer), MiMo V2.6
    Flash (builder), MiMo V2.6 Pro (front end). RULING: if a provider trains on our conversations, clients are told.
    DECISION: client recordings and transcripts never go to DeepSeek or MiMo; those agents work on site code only. OPEN:

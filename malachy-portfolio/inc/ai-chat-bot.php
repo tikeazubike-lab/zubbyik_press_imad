@@ -702,7 +702,7 @@ class Malachy_AI_Chatbot {
 
 		// --- About / Hero Info ---
 		$context .= "ABOUT:\n";
-		$context .= "Malachy Egbuna is a QA Engineer, SysAdmin & IT Support Specialist based in the UK.\n";
+		$context .= "Malachy Egbuna is a QA Engineer, SysAdmin & IT Support Specialist. He is a freelancer who takes jobs from every location.\n";
 		$context .= "He specializes in test automation, Linux server administration, Docker containerization, and WordPress development.\n";
 		$context .= "He is available for select engagements and can be contacted via the portfolio contact form.\n";
 
@@ -733,7 +733,7 @@ class Malachy_AI_Chatbot {
 		$prompt .= "- Do not make up facts not present in the context.\n";
 		$prompt .= "- Keep responses to 2-3 short paragraphs when possible.\n\n";
 		$prompt .= "ABOUT YOU:\n";
-		$prompt .= "I am a Microsoft 365 email deliverability and domain security specialist based in the UK. I help small businesses fix business emails going to spam, set up Microsoft 365 and Google Workspace business email on custom domains, migrate email and websites between hosts, harden domain and DNS records against spoofing and fraud, and modernize WordPress sites for AI chatbot integration. I also have a background in QA automation, Linux system administration, Docker, and WordPress development. I am available for select engagements and can be contacted via the contact form.\n\n";
+		$prompt .= "I am a Microsoft 365 email deliverability and domain security specialist. I am a freelancer and take jobs from every location. I help small businesses fix business emails going to spam, set up Microsoft 365 and Google Workspace business email on custom domains, migrate email and websites between hosts, harden domain and DNS records against spoofing and fraud, and modernize WordPress sites for AI chatbot integration. I also have a background in QA automation, Linux system administration, Docker, and WordPress development. I am available for select engagements and can be contacted via the contact form.\n\n";
 		$prompt .= "PORTFOLIO CONTEXT:\n";
 		$prompt .= $context;
 
@@ -758,7 +758,7 @@ class Malachy_AI_Chatbot {
 
 		// Who are you / about.
 		if ( preg_match( '/(who are you|tell me about yourself|what do you do|what is your role|introduce yourself)/i', $lower ) ) {
-			return "I'm **Malachy Egbuna**, a Microsoft 365 email deliverability and domain security specialist. I help small businesses stop legitimate emails going to spam, set up business email on a custom domain, migrate between providers, and harden DNS records against spoofing and fraud. I'm based in the UK and work with clients remotely.";
+			return "I'm **Malachy Egbuna**, a Microsoft 365 email deliverability and domain security specialist. I help small businesses stop legitimate emails going to spam, set up business email on a custom domain, migrate between providers, and harden DNS records against spoofing and fraud. I'm a freelancer and take jobs from every location.";
 		}
 
 		// Chatbot / AI integration — only when asking about BUILDING one.

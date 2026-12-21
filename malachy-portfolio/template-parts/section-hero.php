@@ -57,8 +57,8 @@ $booking_url   = defined( 'MALACHY_BOOKING_URL' ) ? MALACHY_BOOKING_URL : 'https
 			sizes="(max-width: 800px) 100vw, (max-width: 1200px) 70vw, 980px"
 			class="hero-portrait" alt="Malachy Egbuna — portrait photo" draggable="false" width="600" height="800" fetchpriority="high" />
 		<p class="portrait-note">
-			<?php esc_html_e( 'Based in Manchester', 'malachy-portfolio' ); ?><br />
-			<span><?php esc_html_e( 'Working everywhere', 'malachy-portfolio' ); ?></span>
+			<?php esc_html_e( 'Freelancer:', 'malachy-portfolio' ); ?><br />
+			<span><?php esc_html_e( 'Takes jobs from Every Location', 'malachy-portfolio' ); ?></span>
 		</p>
 	</div>
 
