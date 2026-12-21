@@ -2,7 +2,7 @@
  * HO-051 — 3D looping card showcase (#work).
  *
  * Desktop (>=1200px): automated 5s cycle (HO-085: only while on screen, after the
- * visitor scrolls with the deck in view — never on a link arrival) — deck recedes (front → 2nd → 3rd →
+ * visitor scrolls DOWN with the deck in view (HO-087) — never on a link arrival) — deck recedes (front → 2nd → 3rd →
  * dark), a new front card slips in; left copy stage plays spotlight title +
  * layered parallax description. Dot timeline jumps to a card and resumes 3s
  * later from that card forward with no skips.
@@ -391,23 +391,43 @@
 	 * ------------------------------------------------------------------- */
 
 	var VIEW_RATIO = 0.35;
-	var SCROLL_KEYS = [ 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Spacebar', 'Home', 'End' ];
+	// HO-087: only input that scrolls toward the bottom of the page arms autoplay.
+	var SCROLL_DOWN_KEYS = [ 'ArrowDown', 'PageDown', 'End', ' ', 'Spacebar' ];
+	var touchStartY = null;
 
-	function onUserScrollInput( e ) {
-		if ( ! inView || engaged || ! mqDesktop.matches || mqReduce.matches ) {
-			return;
+	function isDownwardInput( e ) {
+		if ( e.type === 'wheel' ) {
+			return e.deltaY > 0;
+		}
+		if ( e.type === 'touchmove' ) {
+			var y = e.touches && e.touches[ 0 ] ? e.touches[ 0 ].clientY : null;
+			return touchStartY !== null && y !== null && y < touchStartY; // finger moves up = page scrolls down
 		}
 		if ( e.type === 'keydown' ) {
 			var t = e.target;
 			var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
-			if ( SCROLL_KEYS.indexOf( e.key ) === -1 || tag === 'input' || tag === 'textarea' || tag === 'select' || ( t && t.isContentEditable ) ) {
-				return;
+			if ( tag === 'input' || tag === 'textarea' || tag === 'select' || ( t && t.isContentEditable ) ) {
+				return false;
 			}
+			if ( ( e.key === ' ' || e.key === 'Spacebar' ) && e.shiftKey ) {
+				return false; // Shift+Space scrolls up
+			}
+			return SCROLL_DOWN_KEYS.indexOf( e.key ) !== -1;
+		}
+		return false;
+	}
+
+	function onUserScrollInput( e ) {
+		if ( ! inView || engaged || ! mqDesktop.matches || mqReduce.matches || ! isDownwardInput( e ) ) {
+			return;
 		}
 		engaged = true;
 		startAutoplay();
 	}
 
+	window.addEventListener( 'touchstart', function ( e ) {
+		touchStartY = e.touches && e.touches[ 0 ] ? e.touches[ 0 ].clientY : null;
+	}, { passive: true } );
 	window.addEventListener( 'wheel', onUserScrollInput, { passive: true } );
 	window.addEventListener( 'touchmove', onUserScrollInput, { passive: true } );
 	window.addEventListener( 'keydown', onUserScrollInput );

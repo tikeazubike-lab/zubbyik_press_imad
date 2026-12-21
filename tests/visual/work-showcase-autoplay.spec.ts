@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 /**
- * Work showcase autoplay gate — acceptance tests for HO-085 §5 (AC1–AC6).
+ * Work showcase autoplay gate — acceptance tests for HO-085 §5 (AC1–AC6) and HO-087 §5 (AC7–AC9, downward scroll only).
  * Desktop only: the HO-051 deck autoplays at >=1200 px; tablet/mobile have no autoplay.
  *
  *   VISUAL_BASE_URL=https://imadconsult.zubbystudio.site \
@@ -78,5 +78,33 @@ test.describe('HO-085 work showcase autoplay gate', () => {
     await page.click('[data-jc-dot="2"]');
     await page.waitForTimeout(400);
     expect(await counter(page)).toMatch(/^03 \//);
+  });
+
+  test('AC7 an upward wheel tick does not start autoplay', async ({ page }) => {
+    test.setTimeout(45_000);
+    await clickNavAndArrive(page, 'work');
+    const atArrival = await counter(page);
+    await page.mouse.move(200, 300);
+    await page.mouse.wheel(0, -120);
+    await page.waitForTimeout(6500);
+    expect(await counter(page)).toBe(atArrival);
+  });
+
+  test('AC8 ArrowUp does not start autoplay', async ({ page }) => {
+    test.setTimeout(45_000);
+    await clickNavAndArrive(page, 'work');
+    const atArrival = await counter(page);
+    await page.keyboard.press('ArrowUp');
+    await page.waitForTimeout(6500);
+    expect(await counter(page)).toBe(atArrival);
+  });
+
+  test('AC9 ArrowDown starts autoplay', async ({ page }) => {
+    test.setTimeout(45_000);
+    await clickNavAndArrive(page, 'work');
+    const atArrival = await counter(page);
+    await page.keyboard.press('ArrowDown');
+    await page.waitForTimeout(6500);
+    expect(await counter(page)).not.toBe(atArrival);
   });
 });
