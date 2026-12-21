@@ -23,7 +23,7 @@ Source: `HO_transcription_wordpress_whatsapp_idea.md`. Where that document and t
 | D5 | CPU/memory cap and run overnight only. |
 | D6 | "Recording to Document" and "Story to Book Foundation" on one card, one slug: `transcription`. |
 | D7 | Time each stage on the next 2–3 jobs. Card says "Price on quote". |
-| D8 | 5–10 working days; client audio deleted 30 days after delivery. |
+| D8 | 3–5 working days (changed from 5–10 by Malachy, 2026-12-21); client audio deleted 30 days after delivery. |
 
 ## 2. Baseline — CONFIRMED (repo + production, 2026-12-21)
 
@@ -84,7 +84,7 @@ Source: `HO_transcription_wordpress_whatsapp_idea.md`. Where that document and t
 - `template-transcription.php` + a seeder entry (idempotent, same pattern as Business Checkup). No new menu item.
 - Sections: hero, the two offers, how it works (4 steps), why us, FAQ, CTAs (contact form, WhatsApp prefilled "TRANSCRIBE").
 - Copy limits: "human-checked", never "100% accurate" or "certified"; English only; "West African English (tested)";
-  5–10 working days; audio deleted 30 days after delivery; price on quote; the client must own the recording or have
+  3–5 working days; audio deleted 30 days after delivery; price on quote; the client must own the recording or have
   permission. Formats listed: Word, TXT, SRT. No mention of the first client.
 - CTAs carry UTMs through to the contact form.
 

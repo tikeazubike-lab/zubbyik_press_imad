@@ -1,0 +1,183 @@
+/* =========================================================================
+   TRANSCRIPTION SERVICE PAGE (HO-089 §6)
+   Page-scoped styles for template-transcription.php. Everything is namespaced
+   .transcribe-* and uses the design tokens in main.css. No animation.
+   ========================================================================= */
+
+.transcribe-page { padding: calc(6rem + 68px) 0 6rem; }
+
+.transcribe-head { max-width: 52rem; }
+
+.transcribe-title {
+	margin: 1.25rem 0 1.5rem;
+	color: var(--foreground);
+	font-family: var(--font-display);
+	font-size: clamp(2.75rem, 8vw, 5.5rem);
+	font-weight: 400;
+	line-height: 0.98;
+}
+
+.transcribe-title em {
+	display: block;
+	color: var(--primary);
+}
+
+/* main.css tightens all headings; at these sizes the words run together. */
+.transcribe-title,
+.transcribe-section h2 { letter-spacing: -0.02em; }
+
+.transcribe-section h3 { letter-spacing: 0; }
+
+.transcribe-lede {
+	max-width: 38rem;
+	margin: 0;
+	color: var(--ink-soft);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+}
+
+.transcribe-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.875rem;
+	margin-top: 2rem;
+}
+
+.transcribe-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	padding: 0.75rem 1.375rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	color: var(--foreground);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.transcribe-btn-primary {
+	border-color: var(--primary);
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.transcribe-btn:hover { opacity: 0.88; }
+
+.transcribe-btn:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 3px;
+}
+
+.transcribe-note {
+	margin: 1rem 0 0;
+	color: var(--muted-foreground);
+	font-size: 0.875rem;
+}
+
+.transcribe-section {
+	margin-top: 5rem;
+	padding-top: 2.5rem;
+	border-top: 1px solid var(--line);
+}
+
+.transcribe-section h2 {
+	margin: 0 0 2rem;
+	color: var(--foreground);
+	font-family: var(--font-display);
+	font-size: clamp(2rem, 4.5vw, 3rem);
+	font-weight: 400;
+	line-height: 1.05;
+}
+
+.transcribe-section h3 {
+	margin: 0 0 0.625rem;
+	color: var(--foreground);
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.transcribe-section p,
+.transcribe-section li,
+.transcribe-faq dd {
+	color: var(--ink-soft);
+	font-size: 0.9375rem;
+	line-height: 1.65;
+}
+
+.transcribe-section p { margin: 0; }
+
+.transcribe-offers {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.transcribe-offer {
+	padding: 1.75rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background-color: var(--card);
+}
+
+.transcribe-offer ul {
+	margin: 1.25rem 0 0;
+	padding-left: 1.125rem;
+	list-style: disc;
+}
+
+.transcribe-offer li + li { margin-top: 0.5rem; }
+
+.transcribe-offer li::marker { color: var(--primary); }
+
+.transcribe-steps {
+	display: grid;
+	gap: 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: transcribe-step;
+}
+
+.transcribe-steps li { counter-increment: transcribe-step; }
+
+.transcribe-steps li::before {
+	content: counter(transcribe-step, decimal-leading-zero);
+	display: block;
+	margin-bottom: 0.625rem;
+	color: var(--primary);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+.transcribe-section .transcribe-why {
+	max-width: 44rem;
+	font-size: 1.0625rem;
+}
+
+.transcribe-faq {
+	display: grid;
+	gap: 2rem 3.5rem;
+	margin: 0;
+}
+
+.transcribe-faq dt {
+	margin-bottom: 0.5rem;
+	color: var(--foreground);
+	font-weight: 600;
+}
+
+.transcribe-faq dd { margin: 0; }
+
+@media (min-width: 768px) {
+	.transcribe-offers,
+	.transcribe-faq { grid-template-columns: 1fr 1fr; }
+
+	.transcribe-steps { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1100px) {
+	.transcribe-steps { grid-template-columns: repeat(4, 1fr); }
+}

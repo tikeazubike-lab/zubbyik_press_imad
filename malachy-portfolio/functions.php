@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MALACHY_THEME_VERSION', '1.3.27' );
+define( 'MALACHY_THEME_VERSION', '1.3.28' );
 define( 'MALACHY_THEME_DIR', get_template_directory() );
 define( 'MALACHY_THEME_URI', get_template_directory_uri() );
 
@@ -221,6 +221,16 @@ function malachy_enqueue_assets() {
 			array(),
 			MALACHY_THEME_VERSION,
 			true
+		);
+	}
+
+	// Transcription service page — page-scoped styles, no script (HO-089 §6).
+	if ( is_page_template( 'template-transcription.php' ) || is_page( 'transcription' ) ) {
+		wp_enqueue_style(
+			'malachy-transcription',
+			MALACHY_THEME_URI . '/assets/css/transcription.css',
+			array( 'malachy-main' ),
+			MALACHY_THEME_VERSION
 		);
 	}
 }

@@ -302,7 +302,7 @@ The codebase is the reality: where this document disagrees with the repo, HO-089
 | D5 | Cap the jobs and run them overnight only. (Differs from the recommendation. The live site is on InMotion; netcup carries the lead API and staging.) |
 | D6 | Both offers, on one card. |
 | D7 | Yes, time the next 2-3 jobs. "Price on quote" until then. |
-| D8 | 5-10 working days; delete audio 30 days after delivery. |
+| D8 | 3-5 working days (first answered 5-10, changed the same day); delete audio 30 days after delivery. |
 
 ## 10. Dispatch plan (after Phase 0)
 

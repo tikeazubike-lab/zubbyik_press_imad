@@ -63,6 +63,7 @@ class Malachy_Seeder {
 		$this->seed_offer_pages();
 		$this->seed_thank_you_page();
 		$this->seed_business_checkup_page();
+		$this->seed_transcription_page();
 		$this->seed_testimonials();
 
 		// A page can exist in the database while its URL still 404s: WordPress resolves page
@@ -287,6 +288,38 @@ class Malachy_Seeder {
 		if ( $id && ! is_wp_error( $id ) ) {
 			update_post_meta( $id, '_wp_page_template', 'template-business-checkup.php' );
 			malachy_seeder_log( '  → Business Checkup page created (ID ' . $id . ').' );
+		}
+	}
+	/**
+	 * Create the Transcription service page if it does not exist (HO-089 §6). Idempotent by slug.
+	 */
+	private function seed_transcription_page() {
+		$existing = get_posts( array(
+			'post_type'      => 'page',
+			'name'           => 'transcription',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+		) );
+
+		if ( ! empty( $existing ) ) {
+			$page = get_post( $existing[0] );
+			malachy_seeder_log( '  → Transcription page already exists (' . $page->post_status . ', ID ' . $page->ID . ').' );
+			return;
+		}
+
+		$id = wp_insert_post( array(
+			'post_type'    => 'page',
+			'post_title'   => 'Transcription',
+			'post_name'    => 'transcription',
+			'post_content' => '',
+			'post_status'  => 'publish',
+			'page_template' => 'template-transcription.php',
+		) );
+
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_wp_page_template', 'template-transcription.php' );
+			malachy_seeder_log( '  → Transcription page created (ID ' . $id . ').' );
 		}
 	}
 
